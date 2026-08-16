@@ -1,0 +1,150 @@
+{
+  "contact": {
+    "phoneDisplay": "079 704 37 00",
+    "phoneInternational": "+41797043700",
+    "email": "susannejaamac@gmail.com",
+    "instagramHandle": "@susanne_henna",
+    "instagramUrl": "https://instagram.com/susanne_henna",
+    "location": "7000 Chur, Schweiz",
+    "whatsappMessage": "Hallo Susanne, ich möchte gerne einen Henna-Termin anfragen."
+  },
+  "hero": {
+    "title": "Individuelle Henna-Kunst in Chur",
+    "subtitle": "Persönliche Henna-Designs für besondere Momente, Feiern und einfach für Sie selbst.",
+    "video": "assets/videos/henna-video.mp4",
+    "poster": "assets/videos/henna-poster.jpg"
+  },
+  "heroFacts": [
+    {
+      "title": "Natürliche Paste",
+      "text": "Ich arbeite mit natürlicher Henna-Paste und nehme mir Zeit für jede Linie."
+    },
+    {
+      "title": "In Chur für Sie da",
+      "text": "Termine in 7000 Chur – ausserhalb nach Absprache."
+    },
+    {
+      "title": "Ab CHF 30",
+      "text": "Kleine Designs ab CHF 30, klassische Hände ab CHF 80."
+    },
+    {
+      "title": "Schön nach 48 Stunden",
+      "text": "Wärme vertieft die Farbe – das Design dunkelt nach dem Termin nach."
+    }
+  ],
+  "offers": {
+    "feature": {
+      "tag": "Besondere Anlässe",
+      "title": "Hochzeiten und Feiern",
+      "text": "Individuelle Henna-Designs für Hochzeiten, Feste und besondere Momente. Umfang, Motiv und Ablauf werden persönlich besprochen.",
+      "image": "assets/images/henna-5.jpeg",
+      "alt": "Aufwändiges Braut-Henna an Händen und Füssen"
+    },
+    "items": [
+      {
+        "title": "Kleine Henna-Designs",
+        "text": "Feine Motive für Hände, Finger, Handgelenk oder Fuss.",
+        "image": "assets/images/henna-1.jpeg",
+        "alt": "Kleines florales Henna-Design auf dem Handrücken"
+      },
+      {
+        "title": "Hände und Arme",
+        "text": "Traditionelle und moderne Muster für Hände und Unterarme.",
+        "image": "assets/images/henna-2.jpeg",
+        "alt": "Filigranes Mandala-Henna auf Hand und Unterarm"
+      },
+      {
+        "title": "Gruppen und individuelle Wünsche",
+        "text": "Henna für Geburtstage, Gruppen, Events und persönliche Motivideen.",
+        "image": "assets/images/henna-7.jpeg",
+        "alt": "Viele Hände mit Henna-Designs im Kreis bei einem Gruppenanlass"
+      }
+    ]
+  },
+  "about": {
+    "title": "Die ruhige Hand hinter den Linien",
+    "paragraphs": [
+      "Ich bin Susanne. Henna ist für mich mehr als Farbe auf der Haut – es ist ein ruhiges Gespräch, ein gemeinsamer Moment und die Freude an einem schönen Detail.",
+      "Ich arbeite mit natürlicher Paste und nehme mir Zeit für jede Linie, damit Ihr Design sitzt und Sie sich damit wohlfühlen. Meine Termine finden in Chur statt – nach Absprache komme ich auch zu Ihnen."
+    ],
+    "image": "assets/images/henna-11.jpeg",
+    "imageAlt": "Braut im weissen Kleid zeigt ihre mit Henna verzierten Handflächen"
+  },
+  "prices": {
+    "note": "Der genaue Preis richtet sich nach Motiv, Grösse und Aufwand.",
+    "items": [
+      {
+        "title": "Kleine Motive",
+        "description": "Ein feines Zeichen an Handgelenk oder Fuss.",
+        "amount": "ab CHF 30"
+      },
+      {
+        "title": "Hände klassisch",
+        "description": "Beide Hände oder Unterarme.",
+        "amount": "ab CHF 80"
+      },
+      {
+        "title": "Grössere Designs",
+        "description": "Aufwändige Muster, Arme oder Babybauch.",
+        "amount": "nach Absprache"
+      },
+      {
+        "title": "Hochzeiten & Events",
+        "description": "Braut-Henna, Feiern und Gruppen.",
+        "amount": "individuelle Offerte"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "assets/images/henna-1.jpeg",
+      "alt": "Kleines florales Henna-Design auf dem Handrücken",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-2.jpeg",
+      "alt": "Filigranes Mandala-Henna auf Hand und Unterarm",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-8.jpeg",
+      "alt": "Aufwändiges Braut-Henna auf beiden Armen",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-5.jpeg",
+      "alt": "Braut-Henna an Händen und Füssen",
+      "pos": "50% 40%"
+    },
+    {
+      "src": "assets/images/henna-7.jpeg",
+      "alt": "Viele Hände mit Henna-Designs im Kreis bei einem Gruppenanlass",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-9.jpeg",
+      "alt": "Babybauch-Henna mit grossem Mandala",
+      "pos": "50% 45%"
+    },
+    {
+      "src": "assets/images/henna-10.jpeg",
+      "alt": "Babybauch-Henna mit Lebensbaum-Motiv",
+      "pos": "50% 45%"
+    },
+    {
+      "src": "assets/images/henna-6.jpeg",
+      "alt": "Mehrere Hände mit frischem Henna nebeneinander",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-3.jpeg",
+      "alt": "Henna-Design mit farbigen Akzenten",
+      "pos": ""
+    },
+    {
+      "src": "assets/images/henna-4.jpeg",
+      "alt": "Florales Henna-Design auf der Schulter",
+      "pos": ""
+    }
+  ]
+}

@@ -42,17 +42,19 @@
   /* ------------------------------------------------------------------
      Galerie-Slider + Lightbox
      ------------------------------------------------------------------ */
+  /* Fallback-Galerie. Wird von content.js aus content/site.json ersetzt,
+     sobald die Datei geladen ist. Bleibt stehen, wenn das fehlschlaegt. */
   var GALLERY = [
-    { src: 'images/henna-1.jpeg',  alt: 'Kleines florales Henna-Design auf dem Handrücken' },
-    { src: 'images/henna-2.jpeg',  alt: 'Filigranes Mandala-Henna auf Hand und Unterarm' },
-    { src: 'images/henna-8.jpeg',  alt: 'Aufwändiges Braut-Henna auf beiden Armen' },
-    { src: 'images/henna-5.jpeg',  alt: 'Braut-Henna an Händen und Füssen', pos: '50% 40%' },
-    { src: 'images/henna-7.jpeg',  alt: 'Viele Hände mit Henna-Designs im Kreis bei einem Gruppenanlass' },
-    { src: 'images/henna-9.jpeg',  alt: 'Babybauch-Henna mit grossem Mandala', pos: '50% 45%' },
-    { src: 'images/henna-10.jpeg', alt: 'Babybauch-Henna mit Lebensbaum-Motiv', pos: '50% 45%' },
-    { src: 'images/henna-6.jpeg',  alt: 'Mehrere Hände mit frischem Henna nebeneinander' },
-    { src: 'images/henna-3.jpeg',  alt: 'Henna-Design mit farbigen Akzenten' },
-    { src: 'images/henna-4.jpeg',  alt: 'Florales Henna-Design auf der Schulter' }
+    { src: 'assets/images/henna-1.jpeg',  alt: 'Kleines florales Henna-Design auf dem Handrücken' },
+    { src: 'assets/images/henna-2.jpeg',  alt: 'Filigranes Mandala-Henna auf Hand und Unterarm' },
+    { src: 'assets/images/henna-8.jpeg',  alt: 'Aufwändiges Braut-Henna auf beiden Armen' },
+    { src: 'assets/images/henna-5.jpeg',  alt: 'Braut-Henna an Händen und Füssen', pos: '50% 40%' },
+    { src: 'assets/images/henna-7.jpeg',  alt: 'Viele Hände mit Henna-Designs im Kreis bei einem Gruppenanlass' },
+    { src: 'assets/images/henna-9.jpeg',  alt: 'Babybauch-Henna mit grossem Mandala', pos: '50% 45%' },
+    { src: 'assets/images/henna-10.jpeg', alt: 'Babybauch-Henna mit Lebensbaum-Motiv', pos: '50% 45%' },
+    { src: 'assets/images/henna-6.jpeg',  alt: 'Mehrere Hände mit frischem Henna nebeneinander' },
+    { src: 'assets/images/henna-3.jpeg',  alt: 'Henna-Design mit farbigen Akzenten' },
+    { src: 'assets/images/henna-4.jpeg',  alt: 'Florales Henna-Design auf der Schulter' }
   ];
 
   var track = document.getElementById('galleryTrack');
@@ -147,6 +149,21 @@
   buildGallery();
   updateGallery();
 
+  /* Schnittstelle fuer content.js: Galerie aus dem CMS neu aufbauen.
+     Slider, Wischen, Punkte und Lightbox arbeiten danach unveraendert weiter. */
+  function setGallery(list) {
+    if (!Array.isArray(list)) return;
+    var clean = list.filter(function (g) {
+      return g && typeof g.src === 'string' && g.src.trim() !== '';
+    });
+    if (!clean.length) return;
+    GALLERY = clean;
+    if (track) track.innerHTML = '';
+    galIndex = 0;
+    buildGallery();
+    updateGallery();
+  }
+
   /* Lightbox */
   var lightbox = document.getElementById('lightbox');
   var lightImg = document.getElementById('lightImg');
@@ -213,6 +230,8 @@
   /* ------------------------------------------------------------------
      E-Mail-Formular: baut eine mailto-Anfrage (kein Server nötig)
      ------------------------------------------------------------------ */
+  var CONTACT_EMAIL = 'susannejaamac@gmail.com';
+
   var mailForm = document.getElementById('mailForm');
   if (mailForm) {
     mailForm.addEventListener('submit', function (e) {
@@ -230,7 +249,7 @@
         '',
         f.message.value
       ].filter(function (l) { return l !== null; });
-      var mailto = 'mailto:susannejaamac@gmail.com'
+      var mailto = 'mailto:' + CONTACT_EMAIL
         + '?subject=' + encodeURIComponent('Henna-Terminanfrage – ' + f.topic.value)
         + '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.href = mailto;
@@ -254,4 +273,14 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   }
+
+  /* ------------------------------------------------------------------
+     Oeffentliche Schnittstelle fuer content.js (CMS-Inhalte)
+     ------------------------------------------------------------------ */
+  window.SusannesHenna = {
+    setGallery: setGallery,
+    setEmail: function (mail) {
+      if (typeof mail === 'string' && mail.trim() !== '') CONTACT_EMAIL = mail;
+    }
+  };
 })();

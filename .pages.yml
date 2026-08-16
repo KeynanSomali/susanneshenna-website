@@ -1,0 +1,209 @@
+# Pages CMS – Konfiguration fuer Susanne's Henna
+# Dokumentation: https://pagescms.org
+#
+# SICHERHEIT
+# Im CMS sichtbar ist ausschliesslich die Datei content/site.json.
+# HTML, CSS, JavaScript, SEO-Angaben, Canonical, Open Graph, Impressum,
+# Datenschutzerklaerung, .gitignore und DEPLOY-RENDER.md sind bewusst NICHT
+# eingebunden. Sie tauchen im CMS gar nicht erst auf und koennen dort
+# entsprechend auch nicht veraendert werden.
+
+media:
+  input: assets
+  output: assets
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+    - mp4
+    - webm
+
+content:
+  - name: inhalte
+    label: Website-Inhalte
+    path: content/site.json
+    type: file
+    fields:
+
+      # ------------------------------------------------------------
+      - name: contact
+        label: Kontakt
+        type: object
+        fields:
+          - name: phoneDisplay
+            label: Telefonnummer (sichtbar)
+            type: string
+            description: >-
+              So erscheint die Nummer auf der Website, zum Beispiel 079 704 37 00.
+          - name: phoneInternational
+            label: Telefonnummer für Anruf- und WhatsApp-Links
+            type: string
+            description: >-
+              Wichtig: muss zur sichtbaren Nummer passen. Format +41, dann die
+              Nummer ohne die führende 0 und ohne Leerzeichen.
+              Aus 079 704 37 00 wird also +41797043700.
+          - name: email
+            label: E-Mail-Adresse
+            type: string
+          - name: instagramHandle
+            label: Instagram-Name
+            type: string
+            description: Zum Beispiel @susanne_henna
+          - name: instagramUrl
+            label: Instagram-Link
+            type: string
+            description: Vollständige Adresse, zum Beispiel https://instagram.com/susanne_henna
+          - name: location
+            label: Standort
+            type: string
+            description: Erscheint in der Fusszeile, zum Beispiel 7000 Chur, Schweiz
+          - name: whatsappMessage
+            label: Vorbereitete WhatsApp-Nachricht
+            type: text
+            description: >-
+              Dieser Text steht automatisch im Chat, wenn jemand auf einen
+              Termin-Button klickt.
+
+      # ------------------------------------------------------------
+      - name: hero
+        label: Startbereich
+        type: object
+        fields:
+          - name: title
+            label: Überschrift
+            type: string
+          - name: subtitle
+            label: Untertitel
+            type: text
+          - name: video
+            label: Video
+            type: file
+            description: Das Video, das oben auf der Startseite läuft.
+          - name: poster
+            label: Vorschaubild des Videos
+            type: image
+            description: >-
+              Wird angezeigt, solange das Video lädt, und auf Geräten, die
+              keine Videos abspielen.
+
+      # ------------------------------------------------------------
+      - name: heroFacts
+        label: Kurzinfos neben dem Video
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titel
+            type: string
+          - name: text
+            label: Text
+            type: text
+
+      # ------------------------------------------------------------
+      - name: offers
+        label: Angebote
+        type: object
+        fields:
+          - name: feature
+            label: Grosses Angebot
+            type: object
+            fields:
+              - name: tag
+                label: Kleines Schild oben
+                type: string
+              - name: title
+                label: Titel
+                type: string
+              - name: text
+                label: Beschreibung
+                type: text
+              - name: image
+                label: Bild
+                type: image
+              - name: alt
+                label: Bildbeschreibung
+                type: string
+                description: Für blinde Besucher und für Google. Kurz beschreiben, was zu sehen ist.
+          - name: items
+            label: Kleine Angebote
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Titel
+                type: string
+              - name: text
+                label: Beschreibung
+                type: text
+              - name: image
+                label: Bild
+                type: image
+              - name: alt
+                label: Bildbeschreibung
+                type: string
+
+      # ------------------------------------------------------------
+      - name: about
+        label: Über mich
+        type: object
+        fields:
+          - name: title
+            label: Überschrift
+            type: string
+          - name: paragraphs
+            label: Text-Absätze
+            type: text
+            list: true
+            description: Jeder Eintrag wird zu einem eigenen Absatz.
+          - name: image
+            label: Bild
+            type: image
+          - name: imageAlt
+            label: Bildbeschreibung
+            type: string
+
+      # ------------------------------------------------------------
+      - name: prices
+        label: Preise
+        type: object
+        fields:
+          - name: note
+            label: Hinweis unter der Preisliste
+            type: text
+          - name: items
+            label: Preise
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Titel
+                type: string
+              - name: description
+                label: Beschreibung
+                type: string
+              - name: amount
+                label: Preis
+                type: string
+                description: Freier Text, zum Beispiel "ab CHF 30" oder "nach Absprache".
+
+      # ------------------------------------------------------------
+      - name: gallery
+        label: Galerie
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Galerie-Bild
+            type: image
+          - name: alt
+            label: Bildbeschreibung
+            type: string
+            description: Kurz beschreiben, was auf dem Bild zu sehen ist.
+          - name: pos
+            label: Bildausschnitt (optional)
+            type: string
+            description: >-
+              Nur nötig, wenn das Bild im Ausschnitt schlecht sitzt.
+              Zwei Werte, zum Beispiel "50% 40%" – links/rechts und oben/unten.
+              Leer lassen heisst mittig.

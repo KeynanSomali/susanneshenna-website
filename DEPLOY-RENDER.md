@@ -22,16 +22,29 @@ susanneshenna-website/
 ├── datenschutz.html
 ├── styles.css
 ├── script.js
+├── content.js              ← lädt die CMS-Inhalte
 ├── favicon.svg
 ├── favicon.ico
 ├── apple-touch-icon.png
+├── .pages.yml              ← Konfiguration für Pages CMS
 ├── .gitignore
 ├── DEPLOY-RENDER.md        ← diese Datei
+├── CMS-ANLEITUNG.md        ← Anleitung für die Kundin
+├── content/
+│   └── site.json           ← die im CMS pflegbaren Inhalte
 ├── assets/
+│   ├── images/             ← alle 11 Henna-Bilder
 │   └── videos/             ← Hero-Video und Vorschaubild
-├── fonts/                  ← Schrift der Überschriften
-└── images/                 ← alle 11 Henna-Bilder
+└── fonts/                  ← Schrift der Überschriften
 ```
+
+> **Hinweis zum lokalen Öffnen:** Ein Doppelklick auf `index.html` zeigt
+> weiterhin die komplette Seite, aber die Inhalte kommen dann aus dem HTML
+> statt aus `content/site.json` — Browser dürfen aus Sicherheitsgründen
+> keine lokalen Dateien nachladen. Auf Render und über jeden Webserver
+> funktioniert es normal. Zum lokalen Testen mit CMS-Inhalten:
+> `python -m http.server 8123` im Ordner ausführen und
+> `http://localhost:8123` öffnen.
 
 ---
 

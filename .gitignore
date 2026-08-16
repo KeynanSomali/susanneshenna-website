@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------
+# WICHTIG
+# Bilder, Videos, Schriften, CSS und JavaScript gehoeren ins
+# Repository und duerfen hier NIEMALS ausgeschlossen werden.
+# Diese Liste enthaelt ausschliesslich lokale Hilfsdateien.
+# ---------------------------------------------------------------
+
+# Windows / macOS Systemdateien
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Editor- und IDE-Dateien
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backups und temporaere Dateien
+*.bak
+*.tmp
+*.temp
+*.log
+*.orig
+backup/
+
+# Archive (die Website wird per Git veroeffentlicht, nicht als ZIP)
+*.zip
+*.rar
+*.7z
+
+# Claude Code
+.claude/
